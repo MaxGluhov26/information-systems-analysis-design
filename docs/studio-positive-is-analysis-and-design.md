@@ -101,7 +101,7 @@ The table separates the **root cause** (what is broken in how the studio works) 
 
 Three surveys were distributed: receptionists (7 answers), coaches (8) and customers (5).
 
-![Survey results: average rating by group](../figures/survey-results.svg)
+![Survey results: average rating by group](figures/survey-results.svg)
 
 * **Receptionists** are happy with Arbox and Monday.com (4.14) but find new-lead handling (2.86) and reporting shift changes (2.86) unclear, and are least happy with sales calls (2.43). Open answers say they are not rewarded for sales or retention, and complain about membership cancellations and freezes (remaining entries, proportional billing).
 * **Coaches** praise the automatic reminders and class booking in the app. They want to add personal notes for trainees (for example difficulty level), more attendance data, and better notice of last-minute cancellations and registrations.
@@ -122,25 +122,25 @@ Three processes were modelled in BPMN 2.0: handling a new lead, recruiting a new
 
 ### 4.1 New lead
 
-[`diagrams/01-bpmn-lead-handling.svg`](../diagrams/01-bpmn-lead-handling.svg) · source: [`.bpmn`](../diagrams/01-bpmn-lead-handling.bpmn)
+[`diagrams/bpmn/01-bpmn-lead-handling.svg`](../diagrams/bpmn/01-bpmn-lead-handling.svg) · source: [`.bpmn`](../diagrams/bpmn/01-bpmn-lead-handling.bpmn)
 
-![BPMN: handling a new lead](../diagrams/01-bpmn-lead-handling.svg)
+![BPMN: handling a new lead](../diagrams/bpmn/01-bpmn-lead-handling.svg)
 
 The lead chooses a channel. Form leads reach the assistant manager through Monday.com; social-media leads reach the digital manager, who forwards them to the front desk. The front desk pulls new leads from the Arbox leads board, sends an automatic WhatsApp message, and calls. An unanswered lead is rescheduled once and then closed as lost. After the call the receptionist sends a summary with purchase links, checks Arbox for a purchase, and either converts the lead (updating the customer record and removing the lead from the board) or sends a reminder after three days.
 
 ### 4.2 Recruiting a new employee
 
-[`diagrams/02-bpmn-recruitment.svg`](../diagrams/02-bpmn-recruitment.svg) · source: [`.bpmn`](../diagrams/02-bpmn-recruitment.bpmn)
+[`diagrams/bpmn/02-bpmn-recruitment.svg`](../diagrams/bpmn/02-bpmn-recruitment.svg) · source: [`.bpmn`](../diagrams/bpmn/02-bpmn-recruitment.bpmn)
 
-![BPMN: recruiting a new employee](../diagrams/02-bpmn-recruitment.svg)
+![BPMN: recruiting a new employee](../diagrams/bpmn/02-bpmn-recruitment.svg)
 
 The studio manager sends a hiring request to the union HR manager. Together they draft the ad, the designer lays it out, and HR publishes it. Candidates apply through the Monday.com form. After the application deadline the studio manager screens each application; the studio answers every candidate with an invitation or a rejection, which releases the candidate from waiting. Interviewees confirm a time, and after the last interview the studio manager records the decision and notifies the candidates and HR. HR then sends onboarding forms (Form 101, contract) to the selected candidate.
 
 ### 4.3 Buying new equipment
 
-[`diagrams/03-bpmn-equipment-purchase.svg`](../diagrams/03-bpmn-equipment-purchase.svg) · source: [`.bpmn`](../diagrams/03-bpmn-equipment-purchase.bpmn)
+[`diagrams/bpmn/03-bpmn-equipment-purchase.svg`](../diagrams/bpmn/03-bpmn-equipment-purchase.svg) · source: [`.bpmn`](../diagrams/bpmn/03-bpmn-equipment-purchase.bpmn)
 
-![BPMN: buying new equipment](../diagrams/03-bpmn-equipment-purchase.svg)
+![BPMN: buying new equipment](../diagrams/bpmn/03-bpmn-equipment-purchase.svg)
 
 The assistant manager asks the union technician to inspect the equipment. If it cannot be fixed she requests quotes from suppliers, one by one. **The supplier only replies with a quote or declines; it is the studio, not the supplier, that checks whether it has enough quotes and whether more suppliers remain.** The studio then fills in a purchase request, the manager checks and approves the budget line in Monday.com, and the form goes to the union finance department and two authorized signers. Only when the signed form returns does the assistant manager place the order. The invoice is recorded against the budget line and forwarded to finance for payment.
 
@@ -259,9 +259,9 @@ Requirements are written as user stories (priority 1 is highest) and grouped und
 
 ### 6.2 Use case diagram
 
-[`diagrams/04-use-case-diagram.svg`](../diagrams/04-use-case-diagram.svg) · source: [`.puml`](../diagrams/04-use-case-diagram.puml)
+[`diagrams/uml/04-use-case-diagram.svg`](../diagrams/uml/04-use-case-diagram.svg) · source: [`.puml`](../diagrams/uml/04-use-case-diagram.puml)
 
-![Use case diagram](../diagrams/04-use-case-diagram.svg)
+![Use case diagram](../diagrams/uml/04-use-case-diagram.svg)
 
 Relationships:
 
@@ -466,9 +466,9 @@ The design covers four use cases: **UC04 Rate class and coach**, **UC03 View mem
 
 ### 8.1 Class diagram
 
-[`diagrams/05-class-diagram.svg`](../diagrams/05-class-diagram.svg) · source: [`.puml`](../diagrams/05-class-diagram.puml)
+[`diagrams/uml/05-class-diagram.svg`](../diagrams/uml/05-class-diagram.svg) · source: [`.puml`](../diagrams/uml/05-class-diagram.puml)
 
-![Class diagram](../diagrams/05-class-diagram.svg)
+![Class diagram](../diagrams/uml/05-class-diagram.svg)
 
 Design notes:
 
@@ -480,17 +480,17 @@ Design notes:
 
 ### 8.2 State diagram: Membership
 
-[`diagrams/06-state-diagram-membership.svg`](../diagrams/06-state-diagram-membership.svg) · source: [`.puml`](../diagrams/06-state-diagram-membership.puml)
+[`diagrams/uml/06-state-diagram-membership.svg`](../diagrams/uml/06-state-diagram-membership.svg) · source: [`.puml`](../diagrams/uml/06-state-diagram-membership.puml)
 
-![State diagram: Membership](../diagrams/06-state-diagram-membership.svg)
+![State diagram: Membership](../diagrams/uml/06-state-diagram-membership.svg)
 
 A membership starts **Active**, with a type: *Regular*, *VIP* (after more than a semester) or *Reservist* (after a reserve duty form). A freeze request moves through the sub-states *Freeze requested*, *Freeze form attached* and *Freeze awaiting approval*. Approval moves it to **Frozen**; rejection returns it to Active, and when a freeze ends the membership returns to Active with its previous type. Cancelling is possible from Active or Frozen; a canceled membership that stays canceled for more than 30 days ends.
 
 ### 8.3 Sequence diagram: UC10 Communicate
 
-[`diagrams/07-sequence-diagram-communicate.svg`](../diagrams/07-sequence-diagram-communicate.svg) · source: [`.puml`](../diagrams/07-sequence-diagram-communicate.puml)
+[`diagrams/uml/07-sequence-diagram-communicate.svg`](../diagrams/uml/07-sequence-diagram-communicate.svg) · source: [`.puml`](../diagrams/uml/07-sequence-diagram-communicate.puml)
 
-![Sequence diagram: Communicate](../diagrams/07-sequence-diagram-communicate.svg)
+![Sequence diagram: Communicate](../diagrams/uml/07-sequence-diagram-communicate.svg)
 
 Three flows are modelled: the coach sends a message about a class to all trainees; the coach views and answers questions; and the trainee asks a question about a class they attended. Each person identifies themselves with a phone number that the program looks up on the Coach or Customer objects.
 
