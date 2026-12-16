@@ -1,0 +1,76 @@
+@startuml
+!include _style.iuml
+title Sequence diagram - UC11 Communicate (coach and trainee messaging)
+autonumber
+actor "Coach / Trainee" as U
+participant "GUI" as G
+participant "Program" as P
+participant "Coach" as CO
+participant "Customer\n(trainee)" as CU
+participant "ClassSession" as CS
+participant "Message" as M
+
+U -> G : openForm()
+alt signs in as coach
+  U -> G : insertPhone(phone)
+  G -> P : getCoachByPhone(phone)
+  loop until getPhone() = phone
+    P -> CO : getPhone()
+    CO --> P : phone
+  end
+  P --> G : coach found
+  G --> U : updateForm()
+  alt send message about a class
+    U -> G : chooseOption(sendMessage)
+    G --> U : displayMessageForm()
+    U -> G : insertContent(content)
+    U -> G : chooseClass(session)
+    G -> CS : getTrainees()
+    CS --> G : trainees
+    loop for each trainee
+      G -> M ** : <<create>> UpdateMsg
+      G -> M : send()
+      M -> CU : notify(message)
+    end
+    G --> U : displayMsgSentSuccessfully()
+  else view and answer questions
+    U -> G : chooseOption(viewQuestions)
+    G -> P : getTraineeQuestions()
+    P --> G : questions
+    G --> U : showQuestions()
+    loop until no more questions or coach stops
+      U -> G : chooseQuestion()
+      U -> G : insertContent(answer)
+      G -> M ** : <<create>> Answer
+      G -> M : send()
+      M -> CU : notify(message)
+      G --> U : displayMsgSentSuccessfully()
+      G --> U : showQuestions()
+    end
+  end
+else signs in as trainee
+  U -> G : insertPhone(phone)
+  G -> P : getTraineeByPhone(phone)
+  loop until getPhone() = phone
+    P -> CU : getPhone()
+    CU --> P : phone
+  end
+  P --> G : trainee found
+  G -> P : getTraineeClasses()
+  loop for each class
+    P -> CS : getTrainees()
+    opt trainee participated in class
+      P --> G : add class to list
+    end
+  end
+  G --> U : updateForm()
+  loop until trainee stops asking
+    U -> G : chooseClass(session)
+    U -> G : insertContent(question)
+    G -> M ** : <<create>> Question
+    G -> M : send()
+    M -> CO : notify(message)
+    G --> U : displayMsgSentSuccessfully()
+  end
+end
+@enduml

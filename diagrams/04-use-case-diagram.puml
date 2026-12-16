@@ -1,0 +1,65 @@
+@startuml
+!include _style.iuml
+title Studio Positive information system - use case diagram
+left to right direction
+actor Customer as C
+actor "Front desk staff" as FD
+actor "Assistant manager" as AM
+actor "Studio manager" as M
+actor Coach as CO
+actor "WhatsApp bot" as BOT <<system>>
+actor Time as T <<system>>
+
+rectangle "Studio Positive information system" {
+  usecase "UC01 Register for membership" as UC1
+  usecase "UC02 Change membership" as UC2
+  usecase "UC02.1 Change reservist membership" as UC21
+  usecase "UC03 View membership data" as UC3
+  usecase "UC04 Rate class and coach" as UC4
+  usecase "UC05 Add new lead" as UC5
+  usecase "UC06 Track lead" as UC6
+  usecase "UC07 Send automatic messages" as UC7
+  usecase "UC08 Schedule shifts" as UC8
+  usecase "UC09 View feedback report" as UC9
+  usecase "UC10 Communicate about a class" as UC10
+  usecase "UC11 Coordinate class schedule" as UC11
+  usecase "UC12 Suggest a new class" as UC12
+  usecase "UC13 Manage customers (CRUD)" as UC13
+  usecase "UC14 Manage coaches (CRUD)" as UC14
+  usecase "UC15 Manage class sessions (CRUD)" as UC15
+  usecase "UC16 Manage membership plans (CRUD)" as UC16
+}
+
+C -- UC1
+C -- UC2
+C -- UC3
+C -- UC4
+C -- UC10
+C -- UC12
+C -- UC5
+
+UC1 ..> UC7 : <<include>>
+UC21 ..> UC2 : <<extend>>
+UC4 ..> UC7 : <<include>>
+UC6 ..> UC7 : <<include>>
+UC5 ..> UC7 : <<precede>>
+
+BOT -- UC5
+BOT -- UC6
+BOT -- UC7
+T -- UC4
+T -- UC6
+T -- UC7
+
+FD -- UC6
+FD -- UC8
+FD -- UC13
+AM -- UC8
+AM -- UC15
+M -- UC9
+M -- UC11
+M -- UC14
+M -- UC16
+CO -- UC10
+CO -- UC11
+@enduml
