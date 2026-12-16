@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+title State machine - Membership
+hide empty description
+
+[*] --> Active : customer buys membership
+
+Active : entry / updateStatus(Active)
+Active : do / updateMembershipDetails
+state Active {
+  [*] --> Regular
+  state Regular : entry / updateType(Regular)
+  state VIP : entry / updateType(VIP)
+  state Reservist : entry / updateType(Reservist)
+  Regular --> VIP : [subscribed for more than one semester]
+  Regular --> Reservist : reserve duty form (3010) approved
+  VIP --> Reservist : reserve duty form (3010) approved
+  Reservist --> Regular : returned from service [was Regular]
+  Reservist --> VIP : returned from service [was VIP]
+}
+
+state "Freeze request" as FreezeRequest {
+  state FreezeRequested : entry / updateStatus(FreezeRequested)
+  state FreezeFormAttached : entry / updateStatus(FreezeFormAttached)
+  state FreezeAwaitingApproval : entry / updateStatus(FreezeAwaitingApproval)
+  [*] --> FreezeRequested
+  FreezeRequested --> FreezeFormAttached : reserve duty or medical form attached
+  FreezeFormAttached --> FreezeFormAttached : form replaced
+  FreezeFormAttached --> FreezeRequested : form removed
+  FreezeRequested --> FreezeAwaitingApproval : sent for approval
+  FreezeFormAttached --> FreezeAwaitingApproval : sent for approval
+  FreezeAwaitingApproval --> FreezeFormAttached : form not in order
+}
+
+state Frozen : entry / updateStatus(Frozen)
+state Canceled : entry / updateStatus(Canceled)\nentry / calculateRefund()
+
+Active --> FreezeRequest : customer asks to freeze
+FreezeAwaitingApproval --> Frozen : manager approves
+FreezeAwaitingApproval --> Active : manager rejects
+Frozen --> Active : freeze period ended (previous type restored)
+Active --> Canceled : customer cancels
+Frozen --> Canceled : customer cancels
+Canceled --> [*] : [canceled for more than 30 days]
+@enduml

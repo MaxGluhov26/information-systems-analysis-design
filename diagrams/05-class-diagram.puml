@@ -1,0 +1,139 @@
+@startuml
+!include _style.iuml
+title Class diagram - Rate class and coach, View membership data, Communicate, Change membership
+hide empty members
+skinparam classAttributeIconSize 0
+
+enum MembershipStatusEnum <<enumeration>> {
+  Active
+  FreezeRequested
+  FreezeFormAttached
+  FreezeAwaitingApproval
+  Frozen
+  Canceled
+}
+enum MembershipTypeEnum <<enumeration>> {
+  Regular
+  VIP
+  Reservist
+}
+enum EntriesPerMonthEnum <<enumeration>> {
+  Five
+  Nine
+  Thirteen
+  Unlimited
+}
+enum ClassTypeEnum <<enumeration>> {
+  Spinning
+  Functional
+  Zumba
+  Pilates
+  Barre
+  Yoga
+}
+enum ClassStatusEnum <<enumeration>> {
+  Scheduled
+  Started
+  Ended
+  Canceled
+}
+enum MessageTypeEnum <<enumeration>> {
+  ClassReminder
+  ClassUpdate
+  QuestionToCoach
+  AnswerFromCoach
+}
+enum RatingTargetEnum <<enumeration>> {
+  Class
+  Coach
+}
+
+class Customer {
+  - customerId : int
+  - name : String
+  - phoneNumber : String
+  - email : String
+  + register() : void
+  + rateSession(session : ClassSession, grade : int, comment : String) : Rating
+  + viewRemainingEntries() : int
+  + changeMembership(newType : MembershipTypeEnum) : void
+  + checkIn(session : ClassSession) : void
+  + getPhone() : String
+  + notify(message : Message) : void
+}
+class Membership {
+  - membershipId : int
+  - status : MembershipStatusEnum
+  - type : MembershipTypeEnum
+  - entriesPerMonth : EntriesPerMonthEnum
+  - usedEntries : int
+  - startDate : Date
+  - paymentDate : Date
+  - freezeDate : Date
+  - cancelDate : Date
+  + computeRemainingEntries() : int
+  + projectEntries(plan : EntriesPerMonthEnum) : int
+  + upgrade(plan : EntriesPerMonthEnum) : double
+  + downgrade(plan : EntriesPerMonthEnum) : double
+  + requestFreeze() : void
+  + attachForm(formId : int) : void
+  + approveFreeze() : void
+  + resume() : void
+  + cancel() : double
+  + calculateRefund() : double
+  + isActive() : boolean
+  + updateStatus(status : MembershipStatusEnum) : void
+  + updateType(type : MembershipTypeEnum) : void
+}
+class Coach {
+  - coachId : int
+  - name : String
+  - phoneNumber : String
+  - specialty : ClassTypeEnum
+  + viewQuestions() : List<Message>
+  + sendMessageAboutClass(session : ClassSession, content : String) : void
+  + answerQuestion(question : Message, content : String) : void
+  + cancelClass(session : ClassSession) : boolean
+  + getPhone() : String
+  + notify(message : Message) : void
+}
+class ClassSession {
+  - sessionId : int
+  - startTime : DateTime
+  - durationMinutes : int
+  - status : ClassStatusEnum
+  - classType : ClassTypeEnum
+  - capacity : int
+  + getTrainees() : List<Customer>
+  + cancel() : void
+  + sendReminder() : void
+  + averageRating() : double
+}
+class Rating {
+  - ratingId : int
+  - grade : int {1..5}
+  - comment : String
+  - date : Date
+  - target : RatingTargetEnum
+  + submit() : void
+}
+class Message {
+  - messageId : int
+  - content : String
+  - type : MessageTypeEnum
+  - sentAt : DateTime
+  + send() : void
+  + scheduleSend(at : DateTime) : void
+}
+
+Customer "1" -- "1..*" Membership : holds >
+Coach "1" -- "0..*" ClassSession : teaches >
+Customer "0..*" -- "0..*" ClassSession : participates in >
+Customer "1" -- "0..*" Rating : writes >
+Rating "0..*" -- "1" ClassSession : about class >
+Rating "0..*" -- "0..1" Coach : about coach >
+Message "0..*" -- "1" ClassSession : concerns >
+Customer "0..*" -- "0..*" Message : receives / asks >
+Coach "1" -- "0..*" Message : sends / receives >
+Message "0..1" -- "0..*" Message : answers >
+@enduml

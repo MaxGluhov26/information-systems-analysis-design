@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:collaboration id="collab"><bpmn:documentation>As-is process: recruiting a new employee</bpmn:documentation>
+<bpmn:participant id="P_union" name="Student Union" processRef="proc_P_union"/>
+<bpmn:participant id="P_studio" name="Studio Positive" processRef="proc_P_studio"/>
+<bpmn:participant id="P_cand" name="Candidate" processRef="proc_P_cand"/>
+<bpmn:messageFlow id="mf0" name="Hiring request" sourceRef="S1" targetRef="H0"/>
+<bpmn:messageFlow id="mf1" name="Application" sourceRef="C1" targetRef="S4"/>
+<bpmn:messageFlow id="mf2" name="Invitation" sourceRef="S5" targetRef="C2"/>
+<bpmn:messageFlow id="mf3" name="Rejection" sourceRef="S6" targetRef="C2"/>
+<bpmn:messageFlow id="mf4" name="Confirmation" sourceRef="C3" targetRef="S7"/>
+<bpmn:messageFlow id="mf5" name="Decision" sourceRef="S10" targetRef="C5"/>
+<bpmn:messageFlow id="mf6" name="Selected candidate" sourceRef="S10" targetRef="H6"/>
+<bpmn:messageFlow id="mf7" name="Onboarding forms" sourceRef="H7" targetRef="C6"/>
+</bpmn:collaboration>
+<bpmn:process id="proc_P_union" isExecutable="false"><bpmn:laneSet id="ls_P_union">
+<bpmn:lane id="lane_hr" name="HR manager">
+<bpmn:flowNodeRef>H0</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>H1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>H3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>H4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>HE1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>H6</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>H7</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>HE2</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="lane_gd" name="Graphic designer">
+<bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="H0" name="Hiring request received">
+<bpmn:outgoing>sf0</bpmn:outgoing>
+<bpmn:messageEventDefinition id="med_H0"/>
+</bpmn:startEvent>
+<bpmn:task id="H1" name="Draft job ad with studio manager">
+<bpmn:incoming>sf0</bpmn:incoming>
+<bpmn:outgoing>sf1</bpmn:outgoing>
+<bpmn:dataOutputAssociation id="da0"><bpmn:targetRef>SADS</bpmn:targetRef></bpmn:dataOutputAssociation>
+</bpmn:task>
+<bpmn:dataStoreReference id="SADS" name="Job ads (Monday.com)"/>
+<bpmn:task id="G1" name="Design job ad">
+<bpmn:incoming>sf1</bpmn:incoming>
+<bpmn:outgoing>sf2</bpmn:outgoing>
+<bpmn:dataOutputAssociation id="da1"><bpmn:targetRef>SADS</bpmn:targetRef></bpmn:dataOutputAssociation>
+</bpmn:task>
+<bpmn:task id="H3" name="Publish ad on social media and Union website">
+<bpmn:incoming>sf2</bpmn:incoming>
+<bpmn:outgoing>sf3</bpmn:outgoing>
+<bpmn:dataInputAssociation id="da2"><bpmn:sourceRef>SADS</bpmn:sourceRef></bpmn:dataInputAssociation>
+</bpmn:task>
+<bpmn:task id="H4" name="Agree on application deadline">
+<bpmn:incoming>sf3</bpmn:incoming>
+<bpmn:outgoing>sf4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="HE1" name="Ad published">
+<bpmn:incoming>sf4</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:intermediateCatchEvent id="H6" name="Hiring decision received">
+<bpmn:outgoing>sf5</bpmn:outgoing>
+<bpmn:messageEventDefinition id="med_H6"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:sendTask id="H7" name="Send onboarding forms (Form 101, contract)">
+<bpmn:incoming>sf5</bpmn:incoming>
+<bpmn:outgoing>sf6</bpmn:outgoing>
+<bpmn:dataOutputAssociation id="da6"><bpmn:targetRef>SEMP</bpmn:targetRef></bpmn:dataOutputAssociation>
+</bpmn:sendTask>
+<bpmn:dataStoreReference id="SEMP" name="Employee records"/>
+<bpmn:endEvent id="HE2" name="Onboarding started">
+<bpmn:incoming>sf6</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="sf0" name="" sourceRef="H0" targetRef="H1"/>
+<bpmn:sequenceFlow id="sf1" name="" sourceRef="H1" targetRef="G1"/>
+<bpmn:sequenceFlow id="sf2" name="" sourceRef="G1" targetRef="H3"/>
+<bpmn:sequenceFlow id="sf3" name="" sourceRef="H3" targetRef="H4"/>
+<bpmn:sequenceFlow id="sf4" name="" sourceRef="H4" targetRef="HE1"/>
+<bpmn:sequenceFlow id="sf5" name="" sourceRef="H6" targetRef="H7"/>
+<bpmn:sequenceFlow id="sf6" name="" sourceRef="H7" targetRef="HE2"/>
+</bpmn:process>
+<bpmn:process id="proc_P_studio" isExecutable="false"><bpmn:laneSet id="ls_P_studio">
+<bpmn:lane id="lane_sm" name="Studio manager">
+<bpmn:flowNodeRef>S0</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>SG1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S5</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S6</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S7</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S8</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>SG2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S9</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>S10</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>SE</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S0" name="Staffing need identified">
+<bpmn:outgoing>sf7</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:sendTask id="S1" name="Send hiring request to HR">
+<bpmn:incoming>sf7</bpmn:incoming>
+<bpmn:outgoing>sf8</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:intermediateCatchEvent id="S2" name="Application deadline reached">
+<bpmn:incoming>sf8</bpmn:incoming>
+<bpmn:outgoing>sf9</bpmn:outgoing>
+<bpmn:timerEventDefinition id="ted_S2"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:task id="S4" name="Screen next application">
+<bpmn:incoming>sf9</bpmn:incoming>
+<bpmn:incoming>sf17</bpmn:incoming>
+<bpmn:outgoing>sf10</bpmn:outgoing>
+<bpmn:dataInputAssociation id="da4"><bpmn:sourceRef>SCAND</bpmn:sourceRef></bpmn:dataInputAssociation>
+</bpmn:task>
+<bpmn:dataStoreReference id="SCAND2" name="Applications (Monday.com)"/>
+<bpmn:dataStoreReference id="SCAND" name="Applications (Monday.com)"/>
+<bpmn:exclusiveGateway id="SG1" name="Candidate relevant?">
+<bpmn:incoming>sf10</bpmn:incoming>
+<bpmn:outgoing>sf11</bpmn:outgoing>
+<bpmn:outgoing>sf12</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:sendTask id="S5" name="Invite candidate to interview">
+<bpmn:incoming>sf11</bpmn:incoming>
+<bpmn:outgoing>sf13</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:sendTask id="S6" name="Send rejection message">
+<bpmn:incoming>sf12</bpmn:incoming>
+<bpmn:outgoing>sf16</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:intermediateCatchEvent id="S7" name="Interview time confirmed">
+<bpmn:incoming>sf13</bpmn:incoming>
+<bpmn:outgoing>sf14</bpmn:outgoing>
+<bpmn:messageEventDefinition id="med_S7"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:task id="S8" name="Interview candidate">
+<bpmn:incoming>sf14</bpmn:incoming>
+<bpmn:outgoing>sf15</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="SG2" name="More applications?">
+<bpmn:incoming>sf15</bpmn:incoming>
+<bpmn:incoming>sf16</bpmn:incoming>
+<bpmn:outgoing>sf17</bpmn:outgoing>
+<bpmn:outgoing>sf18</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="S9" name="Choose candidate and record decision">
+<bpmn:incoming>sf18</bpmn:incoming>
+<bpmn:outgoing>sf19</bpmn:outgoing>
+<bpmn:dataOutputAssociation id="da5"><bpmn:targetRef>SCAND2</bpmn:targetRef></bpmn:dataOutputAssociation>
+</bpmn:task>
+<bpmn:sendTask id="S10" name="Notify interviewed candidates and HR">
+<bpmn:incoming>sf19</bpmn:incoming>
+<bpmn:outgoing>sf20</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:endEvent id="SE" name="Position filled">
+<bpmn:incoming>sf20</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="sf7" name="" sourceRef="S0" targetRef="S1"/>
+<bpmn:sequenceFlow id="sf8" name="" sourceRef="S1" targetRef="S2"/>
+<bpmn:sequenceFlow id="sf9" name="" sourceRef="S2" targetRef="S4"/>
+<bpmn:sequenceFlow id="sf10" name="" sourceRef="S4" targetRef="SG1"/>
+<bpmn:sequenceFlow id="sf11" name="Yes" sourceRef="SG1" targetRef="S5"/>
+<bpmn:sequenceFlow id="sf12" name="No" sourceRef="SG1" targetRef="S6"/>
+<bpmn:sequenceFlow id="sf13" name="" sourceRef="S5" targetRef="S7"/>
+<bpmn:sequenceFlow id="sf14" name="" sourceRef="S7" targetRef="S8"/>
+<bpmn:sequenceFlow id="sf15" name="" sourceRef="S8" targetRef="SG2"/>
+<bpmn:sequenceFlow id="sf16" name="" sourceRef="S6" targetRef="SG2"/>
+<bpmn:sequenceFlow id="sf17" name="Yes" sourceRef="SG2" targetRef="S4"/>
+<bpmn:sequenceFlow id="sf18" name="No" sourceRef="SG2" targetRef="S9"/>
+<bpmn:sequenceFlow id="sf19" name="" sourceRef="S9" targetRef="S10"/>
+<bpmn:sequenceFlow id="sf20" name="" sourceRef="S10" targetRef="SE"/>
+</bpmn:process>
+<bpmn:process id="proc_P_cand" isExecutable="false"><bpmn:laneSet id="ls_P_cand">
+</bpmn:laneSet>
+<bpmn:startEvent id="C0" name="Sees job ad">
+<bpmn:outgoing>sf21</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:sendTask id="C1" name="Submit application form">
+<bpmn:incoming>sf21</bpmn:incoming>
+<bpmn:outgoing>sf22</bpmn:outgoing>
+<bpmn:dataOutputAssociation id="da3"><bpmn:targetRef>CF</bpmn:targetRef></bpmn:dataOutputAssociation>
+</bpmn:sendTask>
+<bpmn:dataObjectReference id="CF" name="Application form" dataObjectRef="do_CF"/><bpmn:dataObject id="do_CF"/>
+<bpmn:intermediateCatchEvent id="C2" name="Studio response received">
+<bpmn:incoming>sf22</bpmn:incoming>
+<bpmn:outgoing>sf23</bpmn:outgoing>
+<bpmn:messageEventDefinition id="med_C2"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:exclusiveGateway id="CG1" name="Invited?">
+<bpmn:incoming>sf23</bpmn:incoming>
+<bpmn:outgoing>sf24</bpmn:outgoing>
+<bpmn:outgoing>sf25</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:endEvent id="CE1" name="Not selected">
+<bpmn:incoming>sf25</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sendTask id="C3" name="Confirm interview time">
+<bpmn:incoming>sf24</bpmn:incoming>
+<bpmn:outgoing>sf26</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:task id="C4" name="Attend interview">
+<bpmn:incoming>sf26</bpmn:incoming>
+<bpmn:outgoing>sf27</bpmn:outgoing>
+</bpmn:task>
+<bpmn:intermediateCatchEvent id="C5" name="Decision received">
+<bpmn:incoming>sf27</bpmn:incoming>
+<bpmn:outgoing>sf28</bpmn:outgoing>
+<bpmn:messageEventDefinition id="med_C5"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:exclusiveGateway id="CG2" name="Hired?">
+<bpmn:incoming>sf28</bpmn:incoming>
+<bpmn:outgoing>sf29</bpmn:outgoing>
+<bpmn:outgoing>sf31</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="C6" name="Fill in onboarding forms">
+<bpmn:incoming>sf29</bpmn:incoming>
+<bpmn:outgoing>sf30</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="CE2" name="Hired">
+<bpmn:incoming>sf30</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:endEvent id="CE3" name="Not hired">
+<bpmn:incoming>sf31</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="sf21" name="" sourceRef="C0" targetRef="C1"/>
+<bpmn:sequenceFlow id="sf22" name="" sourceRef="C1" targetRef="C2"/>
+<bpmn:sequenceFlow id="sf23" name="" sourceRef="C2" targetRef="CG1"/>
+<bpmn:sequenceFlow id="sf24" name="Yes" sourceRef="CG1" targetRef="C3"/>
+<bpmn:sequenceFlow id="sf25" name="No" sourceRef="CG1" targetRef="CE1"/>
+<bpmn:sequenceFlow id="sf26" name="" sourceRef="C3" targetRef="C4"/>
+<bpmn:sequenceFlow id="sf27" name="" sourceRef="C4" targetRef="C5"/>
+<bpmn:sequenceFlow id="sf28" name="" sourceRef="C5" targetRef="CG2"/>
+<bpmn:sequenceFlow id="sf29" name="Yes" sourceRef="CG2" targetRef="C6"/>
+<bpmn:sequenceFlow id="sf30" name="" sourceRef="C6" targetRef="CE2"/>
+<bpmn:sequenceFlow id="sf31" name="No" sourceRef="CG2" targetRef="CE3"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="dia"><bpmndi:BPMNPlane id="plane" bpmnElement="collab">
+<bpmndi:BPMNShape id="P_union_di" bpmnElement="P_union" isHorizontal="true"><dc:Bounds x="0" y="0" width="3215" height="370"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_hr_di" bpmnElement="lane_hr" isHorizontal="true"><dc:Bounds x="30" y="0" width="3185" height="240"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_gd_di" bpmnElement="lane_gd" isHorizontal="true"><dc:Bounds x="30" y="240" width="3185" height="130"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P_studio_di" bpmnElement="P_studio" isHorizontal="true"><dc:Bounds x="0" y="410" width="3215" height="240"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_sm_di" bpmnElement="lane_sm" isHorizontal="true"><dc:Bounds x="30" y="410" width="3185" height="240"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P_cand_di" bpmnElement="P_cand" isHorizontal="true"><dc:Bounds x="0" y="690" width="3215" height="240"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H0_di" bpmnElement="H0"><dc:Bounds x="310" y="47" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="278" y="87" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H1_di" bpmnElement="H1"><dc:Bounds x="432" y="30" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SADS_di" bpmnElement="SADS"><dc:Bounds x="632" y="150" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="608" y="204" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G1_di" bpmnElement="G1"><dc:Bounds x="598" y="270" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H3_di" bpmnElement="H3"><dc:Bounds x="762" y="30" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H4_di" bpmnElement="H4"><dc:Bounds x="928" y="30" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="HE1_di" bpmnElement="HE1"><dc:Bounds x="1134" y="47" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1102" y="87" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H6_di" bpmnElement="H6"><dc:Bounds x="2784" y="47" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2752" y="87" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="H7_di" bpmnElement="H7"><dc:Bounds x="2908" y="30" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SEMP_di" bpmnElement="SEMP"><dc:Bounds x="2942" y="150" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2918" y="204" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="HE2_di" bpmnElement="HE2"><dc:Bounds x="3114" y="47" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="3082" y="87" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S0_di" bpmnElement="S0"><dc:Bounds x="144" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="112" y="497" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S1_di" bpmnElement="S1"><dc:Bounds x="268" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S2_di" bpmnElement="S2"><dc:Bounds x="1300" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1268" y="497" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S4_di" bpmnElement="S4"><dc:Bounds x="1422" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SCAND2_di" bpmnElement="SCAND2"><dc:Bounds x="2448" y="560" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2422" y="614" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SCAND_di" bpmnElement="SCAND"><dc:Bounds x="1292" y="560" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1268" y="614" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SG1_di" bpmnElement="SG1" isMarkerVisible="true"><dc:Bounds x="1622" y="450" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1598" y="504" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S5_di" bpmnElement="S5"><dc:Bounds x="1752" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S6_di" bpmnElement="S6"><dc:Bounds x="1588" y="550" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S7_di" bpmnElement="S7"><dc:Bounds x="1960" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1928" y="497" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S8_di" bpmnElement="S8"><dc:Bounds x="2082" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SG2_di" bpmnElement="SG2" isMarkerVisible="true"><dc:Bounds x="2282" y="450" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2258" y="504" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S9_di" bpmnElement="S9"><dc:Bounds x="2412" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S10_di" bpmnElement="S10"><dc:Bounds x="2578" y="440" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="SE_di" bpmnElement="SE"><dc:Bounds x="2784" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2752" y="497" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C0_di" bpmnElement="C0"><dc:Bounds x="970" y="737" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="938" y="777" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C1_di" bpmnElement="C1"><dc:Bounds x="1092" y="720" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CF_di" bpmnElement="CF"><dc:Bounds x="1134" y="840" width="36" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1102" y="894" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C2_di" bpmnElement="C2"><dc:Bounds x="1630" y="737" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1598" y="777" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CG1_di" bpmnElement="CG1" isMarkerVisible="true"><dc:Bounds x="1788" y="730" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1762" y="784" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CE1_di" bpmnElement="CE1"><dc:Bounds x="1794" y="847" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1762" y="887" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C3_di" bpmnElement="C3"><dc:Bounds x="1918" y="720" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C4_di" bpmnElement="C4"><dc:Bounds x="2082" y="720" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C5_di" bpmnElement="C5"><dc:Bounds x="2620" y="737" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2588" y="777" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CG2_di" bpmnElement="CG2" isMarkerVisible="true"><dc:Bounds x="2778" y="730" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2752" y="784" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="C6_di" bpmnElement="C6"><dc:Bounds x="2908" y="720" width="120" height="70"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CE2_di" bpmnElement="CE2"><dc:Bounds x="3114" y="737" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="3082" y="777" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="CE3_di" bpmnElement="CE3"><dc:Bounds x="2784" y="847" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2752" y="887" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="sf0_di" bpmnElement="sf0"><di:waypoint x="346" y="65"/><di:waypoint x="432" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf1_di" bpmnElement="sf1"><di:waypoint x="552" y="65"/><di:waypoint x="575" y="65"/><di:waypoint x="575" y="305"/><di:waypoint x="598" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf2_di" bpmnElement="sf2"><di:waypoint x="718" y="305"/><di:waypoint x="740" y="305"/><di:waypoint x="740" y="65"/><di:waypoint x="762" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf3_di" bpmnElement="sf3"><di:waypoint x="882" y="65"/><di:waypoint x="928" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf4_di" bpmnElement="sf4"><di:waypoint x="1048" y="65"/><di:waypoint x="1134" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf5_di" bpmnElement="sf5"><di:waypoint x="2820" y="65"/><di:waypoint x="2908" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf6_di" bpmnElement="sf6"><di:waypoint x="3028" y="65"/><di:waypoint x="3114" y="65"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf7_di" bpmnElement="sf7"><di:waypoint x="180" y="475"/><di:waypoint x="268" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf8_di" bpmnElement="sf8"><di:waypoint x="388" y="475"/><di:waypoint x="1300" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf9_di" bpmnElement="sf9"><di:waypoint x="1336" y="475"/><di:waypoint x="1422" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf10_di" bpmnElement="sf10"><di:waypoint x="1542" y="475"/><di:waypoint x="1622" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf11_di" bpmnElement="sf11"><di:waypoint x="1672" y="475"/><di:waypoint x="1752" y="475"/><bpmndi:BPMNLabel><dc:Bounds x="1668" y="459" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf12_di" bpmnElement="sf12"><di:waypoint x="1648" y="500"/><di:waypoint x="1648" y="550"/><bpmndi:BPMNLabel><dc:Bounds x="1650" y="518" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf13_di" bpmnElement="sf13"><di:waypoint x="1872" y="475"/><di:waypoint x="1960" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf14_di" bpmnElement="sf14"><di:waypoint x="1996" y="475"/><di:waypoint x="2082" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf15_di" bpmnElement="sf15"><di:waypoint x="2202" y="475"/><di:waypoint x="2282" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf16_di" bpmnElement="sf16"><di:waypoint x="1708" y="585"/><di:waypoint x="2308" y="585"/><di:waypoint x="2308" y="500"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf17_di" bpmnElement="sf17"><di:waypoint x="2308" y="500"/><di:waypoint x="2308" y="528"/><di:waypoint x="1482" y="528"/><di:waypoint x="1482" y="510"/><bpmndi:BPMNLabel><dc:Bounds x="2310" y="507" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf18_di" bpmnElement="sf18"><di:waypoint x="2332" y="475"/><di:waypoint x="2412" y="475"/><bpmndi:BPMNLabel><dc:Bounds x="2328" y="459" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf19_di" bpmnElement="sf19"><di:waypoint x="2532" y="475"/><di:waypoint x="2578" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf20_di" bpmnElement="sf20"><di:waypoint x="2698" y="475"/><di:waypoint x="2784" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf21_di" bpmnElement="sf21"><di:waypoint x="1006" y="755"/><di:waypoint x="1092" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf22_di" bpmnElement="sf22"><di:waypoint x="1212" y="755"/><di:waypoint x="1630" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf23_di" bpmnElement="sf23"><di:waypoint x="1666" y="755"/><di:waypoint x="1788" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf24_di" bpmnElement="sf24"><di:waypoint x="1838" y="755"/><di:waypoint x="1918" y="755"/><bpmndi:BPMNLabel><dc:Bounds x="1832" y="739" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf25_di" bpmnElement="sf25"><di:waypoint x="1812" y="780"/><di:waypoint x="1812" y="847"/><bpmndi:BPMNLabel><dc:Bounds x="1816" y="806" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf26_di" bpmnElement="sf26"><di:waypoint x="2038" y="755"/><di:waypoint x="2082" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf27_di" bpmnElement="sf27"><di:waypoint x="2202" y="755"/><di:waypoint x="2620" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf28_di" bpmnElement="sf28"><di:waypoint x="2656" y="755"/><di:waypoint x="2778" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf29_di" bpmnElement="sf29"><di:waypoint x="2828" y="755"/><di:waypoint x="2908" y="755"/><bpmndi:BPMNLabel><dc:Bounds x="2822" y="739" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf30_di" bpmnElement="sf30"><di:waypoint x="3028" y="755"/><di:waypoint x="3114" y="755"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="sf31_di" bpmnElement="sf31"><di:waypoint x="2802" y="780"/><di:waypoint x="2802" y="847"/><bpmndi:BPMNLabel><dc:Bounds x="2806" y="806" width="90" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf0_di" bpmnElement="mf0"><di:waypoint x="328" y="440"/><di:waypoint x="328" y="83"/><bpmndi:BPMNLabel><dc:Bounds x="334" y="266" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf1_di" bpmnElement="mf1"><di:waypoint x="1152" y="720"/><di:waypoint x="1152" y="615"/><di:waypoint x="1482" y="615"/><di:waypoint x="1482" y="510"/><bpmndi:BPMNLabel><dc:Bounds x="1158" y="619" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf2_di" bpmnElement="mf2"><di:waypoint x="1812" y="510"/><di:waypoint x="1812" y="624"/><di:waypoint x="1648" y="624"/><di:waypoint x="1648" y="737"/><bpmndi:BPMNLabel><dc:Bounds x="1818" y="628" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf3_di" bpmnElement="mf3"><di:waypoint x="1648" y="620"/><di:waypoint x="1648" y="737"/><bpmndi:BPMNLabel><dc:Bounds x="1654" y="682" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf4_di" bpmnElement="mf4"><di:waypoint x="1978" y="720"/><di:waypoint x="1978" y="493"/><bpmndi:BPMNLabel><dc:Bounds x="1984" y="610" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf5_di" bpmnElement="mf5"><di:waypoint x="2638" y="510"/><di:waypoint x="2638" y="737"/><bpmndi:BPMNLabel><dc:Bounds x="2644" y="628" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf6_di" bpmnElement="mf6"><di:waypoint x="2638" y="440"/><di:waypoint x="2638" y="262"/><di:waypoint x="2802" y="262"/><di:waypoint x="2802" y="83"/><bpmndi:BPMNLabel><dc:Bounds x="2644" y="266" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="mf7_di" bpmnElement="mf7"><di:waypoint x="2968" y="100"/><di:waypoint x="2968" y="720"/><bpmndi:BPMNLabel><dc:Bounds x="2974" y="414" width="100" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da0_di" bpmnElement="da0"><di:waypoint x="545" y="100"/><di:waypoint x="632" y="158"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da1_di" bpmnElement="da1"><di:waypoint x="658" y="270"/><di:waypoint x="658" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da2_di" bpmnElement="da2"><di:waypoint x="682" y="158"/><di:waypoint x="770" y="100"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da3_di" bpmnElement="da3"><di:waypoint x="1152" y="790"/><di:waypoint x="1152" y="840"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da4_di" bpmnElement="da4"><di:waypoint x="1342" y="568"/><di:waypoint x="1430" y="510"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da5_di" bpmnElement="da5"><di:waypoint x="2472" y="510"/><di:waypoint x="2472" y="560"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="da6_di" bpmnElement="da6"><di:waypoint x="2968" y="100"/><di:waypoint x="2968" y="150"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
