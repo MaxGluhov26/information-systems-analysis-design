@@ -67,4 +67,4 @@ Every diagram has its editable `.bpmn` source next to it.
 | [`diagrams/uml/`](diagrams/uml/) | Use case, class, state and sequence diagrams (SVG and PlantUML source) |
 | [`wireframes/`](wireframes/) | UI wireframes for the key use cases |
 
-Start with the [project document](docs/studio-positive-is-analysis-and-design.md) if you want the full story, or open the wireframes page if you only have a minute.
+The full write-up is in the [project document](docs/studio-positive-is-analysis-and-design.md).
