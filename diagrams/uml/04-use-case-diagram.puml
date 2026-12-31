@@ -38,11 +38,11 @@ C -- UC10
 C -- UC12
 C -- UC5
 
-UC1 ..> UC7 : <<include>>
-UC21 ..> UC2 : <<extend>>
-UC4 ..> UC7 : <<include>>
-UC6 ..> UC7 : <<include>>
-UC5 ..> UC7 : <<precede>>
+UC1 .> UC7 : <<include>>
+UC21 .> UC2 : <<extend>>
+UC4 .> UC7 : <<include>>
+UC6 .> UC7 : <<include>>
+UC5 .> UC7 : <<precede>>
 
 BOT -- UC5
 BOT -- UC6

@@ -2,22 +2,15 @@
 
 **A busy university gym was losing time between its tools. I went to find out where, and designed a system to fix it.**
 
-*A team course project in Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · I did almost all of it*
+*A team course project in Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · Team course project; most of the work is mine*
 
-<p align="center">
-  <img src="docs/figures/wireframe-schedule.png" width="49%" alt="Wireframe: the shift planning screen, with an assignment that clashes with an employee constraint">
-  <img src="docs/figures/wireframe-report.png" width="49%" alt="Wireframe: the class feedback report, with attendance per session and ratings">
-</p>
-
-<p align="center"><sub>Two of the designed screens, filled with placeholder data.</sub></p>
+![Survey results by group](docs/figures/survey-results.svg)
 
 ---
 
 ## Real studio, real people
 
 Studio Positive is the student union's fitness studio, with hundreds of students, staff and outside customers. I worked from two interviews with the studio manager, one with the student union's HR manager, and surveys answered by 7 receptionists, 8 coaches and 15 customers.
-
-![Survey results by group](docs/figures/survey-results.svg)
 
 ## One example: leads copied by hand
 
@@ -53,7 +46,16 @@ Three current processes in BPMN 2.0. They're wide, so open one and zoom in:
 
 Also: [use cases](diagrams/uml/04-use-case-diagram.svg) · [class diagram](diagrams/uml/05-class-diagram.svg) · [sequence diagram](diagrams/uml/07-sequence-diagram-communicate.svg) · [ERD](diagrams/uml/08-erd.svg) (added after the course) · [KPI definitions](docs/studio-positive-is-analysis-and-design.md#102-how-i-would-measure-success) (added after the course)
 
-It's an analysis and design project, so there's no running app. The [wireframes](wireframes/index.html) open in a browser after you download the repo.
+## The screens
+
+It's an analysis and design project, so there's no running app. Here are two of the designed screens. All the [wireframes](wireframes/index.html) open in a browser after you download the repo.
+
+<p align="center">
+  <img src="docs/figures/wireframe-schedule.png" width="49%" alt="Wireframe: the shift planning screen, with an assignment that clashes with an employee constraint">
+  <img src="docs/figures/wireframe-report.png" width="49%" alt="Wireframe: the class feedback report, with attendance per session and ratings">
+</p>
+
+<p align="center"><sub>Two of the designed screens, filled with placeholder data.</sub></p>
 
 ## Repo map
 
