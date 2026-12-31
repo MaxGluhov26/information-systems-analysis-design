@@ -2,7 +2,7 @@
 
 **A busy university gym was losing time between its tools. I went to find out where, and designed a system to fix it.**
 
-*A team course project in Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · Team course project; most of the work is mine*
+*Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · Team course project; most of the work is mine*
 
 ![Survey results by group](docs/figures/survey-results.svg)
 
