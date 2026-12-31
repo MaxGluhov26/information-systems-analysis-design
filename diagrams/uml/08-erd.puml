@@ -1,0 +1,70 @@
+@startuml
+!include _style.iuml
+title Core entities (ERD) - added after the course
+hide circle
+hide methods
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 70
+
+entity Customer {
+  * customerId <<PK>>
+  --
+  name
+  phoneNumber
+  email
+}
+entity Membership {
+  * membershipId <<PK>>
+  --
+  customerId <<FK>>
+  planId <<FK>>
+  status
+  type
+  startDate
+}
+entity MembershipPlan {
+  * planId <<PK>>
+  --
+  entriesPerMonth
+}
+entity ClassSession {
+  * sessionId <<PK>>
+  --
+  coachId <<FK>>
+  classType
+  startTime
+  capacity
+  status
+}
+entity Coach {
+  * coachId <<PK>>
+  --
+  name
+  specialty
+}
+entity Booking {
+  * bookingId <<PK>>
+  --
+  customerId <<FK>>
+  sessionId <<FK>>
+  bookedAt
+  checkedInAt
+  attendanceStatus
+}
+entity Rating {
+  * ratingId <<PK>>
+  --
+  bookingId <<FK>>
+  target
+  grade
+  comment
+}
+
+Customer ||--o{ Membership
+MembershipPlan ||--o{ Membership
+Customer ||--o{ Booking
+ClassSession ||--o{ Booking
+Coach ||--o{ ClassSession
+Booking ||--o{ Rating
+@enduml

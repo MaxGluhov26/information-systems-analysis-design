@@ -2,6 +2,8 @@
 !include _style.iuml
 title Class diagram - Rate class and coach, View membership data, Communicate, Change membership
 hide empty members
+skinparam nodesep 70
+skinparam ranksep 80
 skinparam classAttributeIconSize 0
 
 enum MembershipStatusEnum <<enumeration>> {
@@ -136,4 +138,11 @@ Message "0..*" -- "1" ClassSession : concerns >
 Customer "0..*" -- "0..*" Message : receives / asks >
 Coach "1" -- "0..*" Message : sends / receives >
 Message "0..1" -- "0..*" Message : answers >
+Membership ..> MembershipStatusEnum
+Membership ..> MembershipTypeEnum
+Membership ..> EntriesPerMonthEnum
+ClassSession ..> ClassStatusEnum
+ClassSession ..> ClassTypeEnum
+Message ..> MessageTypeEnum
+Rating ..> RatingTargetEnum
 @enduml

@@ -1,6 +1,6 @@
 @startuml
 !include _style.iuml
-title Sequence diagram - UC11 Communicate (coach and trainee messaging)
+title Sequence diagram - UC10 Communicate (coach and trainee messaging)
 autonumber
 actor "Coach / Trainee" as U
 participant "GUI" as G

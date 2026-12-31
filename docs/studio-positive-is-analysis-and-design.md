@@ -1,7 +1,7 @@
 # Studio Positive: Information System Analysis and Design
 
 Course project, Analysis and Design of Information Systems, Ben-Gurion University of the Negev (2025).
-Team project, five-stage deliverable: current-state analysis, requirements, system analysis (use cases and wireframes), system design (class, state and sequence diagrams).
+Team course project, five-stage deliverable: current-state analysis, requirements, system analysis (use cases and wireframes), system design (class, state and sequence diagrams).
 
 **Organization studied:** Studio Positive, the student-union fitness studio on the Beer Sheva campus (group classes in pilates, yoga, spinning, functional training and more, with hundreds of students, staff and outside customers).
 
@@ -20,6 +20,7 @@ Team project, five-stage deliverable: current-state analysis, requirements, syst
 7. [User interface wireframes](#7-user-interface-wireframes)
 8. [System design: class, state and sequence models](#8-system-design)
 9. [Requirements traceability](#9-requirements-traceability)
+10. [Added after the course](#10-added-after-the-course)
 
 ---
 
@@ -99,11 +100,13 @@ The table separates the **root cause** (what is broken in how the studio works) 
 
 ### 3.2 Surveys
 
-Three surveys were distributed: receptionists (7 answers), coaches (8) and customers (5).
+Three surveys were distributed: receptionists (7 answers), coaches (8) and customers (15).
 
 ![Survey results: average rating by group](figures/survey-results.svg)
 
-* **Receptionists** are happy with Arbox and Monday.com (4.14) but find new-lead handling (2.86) and reporting shift changes (2.86) unclear, and are least happy with sales calls (2.43). Open answers say they are not rewarded for sales or retention, and complain about membership cancellations and freezes (remaining entries, proportional billing).
+Ratings are on a 1 to 5 scale and the samples are small.
+
+* **Receptionists** are happy with Arbox and Monday.com (4.14) but find new-lead handling (2.86) and reporting shift changes (2.86) unclear, and rate the idea of doing sales calls as part of the job lowest (2.43). Open answers say they are not rewarded for sales or retention, and complain about membership cancellations and freezes (remaining entries, proportional billing).
 * **Coaches** praise the automatic reminders and class booking in the app. They want to add personal notes for trainees (for example difficulty level), more attendance data, and better notice of last-minute cancellations and registrations.
 * **Customers** are satisfied with Arbox (4.20) and with how easy it is to reach the studio, but less so with buying a membership and creating a user (3.87) and with freezing (3.27). Open answers ask for punch cards back, easier cancel and freeze inside the app, clearer late-cancellation fees, and class listings that show which classes are weekly.
 
@@ -119,6 +122,7 @@ Three processes were modelled in BPMN 2.0: handling a new lead, recruiting a new
 * Message flows (dashed with arrowheads) only **between** pools; sequence flows only inside a pool.
 * Every form is shown as a data object, and each database or board read or write as a data store association, with the arrow pointing in the direction of the data flow.
 * A participant that waits is modelled with an intermediate catching event and the message that releases it.
+* Rejection paths and waiting time limits were added after the course, and are marked with a note in the diagrams.
 
 ### 4.1 New lead
 
@@ -267,8 +271,8 @@ Relationships:
 
 * **include**: UC01 Register, UC04 Rate and UC06 Track lead each include UC07 Send automatic messages.
 * **extend**: UC02.1 Change reservist membership extends UC02 Change membership.
-* **precede**: UC05 Add new lead must happen before UC07 can send an automatic message to that lead. The `precede` link is used to show a chronological order between use cases (one must happen before the other), which makes the dependencies clearer. It follows the dependency notion described in the Visual Paradigm and UML documentation.
-* **CRUD**: UC13 to UC16 manage the entities the system works with (customers, coaches, class sessions and membership plans). The system builds on data from existing systems, but it still maintains its own Coach and Customer entities, so the CRUD operations belong to the model.
+* **precede**: UC05 Add new lead must happen before UC07 can send an automatic message to that lead.
+* **CRUD**: UC13 to UC16 manage the entities the system works with (customers, coaches, class sessions and membership plans).
 
 ### 6.3 Use case descriptions
 
@@ -280,8 +284,6 @@ Relationships:
 | Supporting actors | Receptionists, studio manager (approval), Time |
 | Preconditions | The employee is registered in the system. The assistant manager has the employees' shift constraints. |
 | Post-conditions | The final schedule is published. Each employee is notified of the shifts and of the response to any request. |
-
-*Why the name "Schedule shifts"*: a swap request is an update of an existing shift, not the creation of a new one. The use case is called by the general name "schedule shifts", and the three scenarios below are its normal flows.
 
 **Scenario 1: Input shift constraints (receptionist)**
 
@@ -498,6 +500,28 @@ Three flows are modelled: the coach sends a message about a class to all trainee
 
 ## 9. Requirements traceability
 
+### 9.1 Problem to requirement
+
+How far the requirements actually answer each problem from [section 2](#2-business-problems-and-proposed-solutions).
+
+| # | Problem | Requirements | Use cases | Coverage |
+|---|---|---|---|---|
+| 1 | No flexibility or transparency in memberships | FR2.1 to FR2.3, FR3.1, FR3.2 | UC02, UC03 | Designed |
+| 2 | Leads copied and tracked by hand | FR5.1 to FR5.3, FR6.1 to FR6.4 | UC05, UC06 | Designed |
+| 3 | Payment day and entry renewal do not line up | FR2.2 (refunds and charges on a change only) | UC02 | Partly: no requirement for proportional billing |
+| 4 | Refunds calculated by hand | FR2.2 | UC02 | Designed |
+| 5 | Registration steps are unclear | FR1.1 to FR1.3 | UC01 | Designed |
+| 6 | Two separate onboarding forms | FR13.4 | None | Partly: the forms are synchronized, not merged, and roles are not specified |
+| 7 | Feedback cannot be measured | FR4.1, FR9.1, FR9.2 | UC04, UC09 | Partly: routing the open question is not specified |
+| 8 | No incentive for sales or retention | None | None | Proposed only |
+| 9 | No self check-in | None | None | Proposed only (the class diagram has `checkIn()`) |
+| 10 | Member discounts are not verified | None | None | Proposed only |
+| 11 | Low retention beyond one semester | None (the state diagram has a VIP type) | None | Partly: no benefits are specified |
+
+The scope item "attendance cross-checked with satisfaction" also has no requirement.
+
+### 9.2 Requirement to use case
+
 | Requirement | Use case(s) |
 |---|---|
 | FR1.1 Guided landing page | UC01 |
@@ -542,3 +566,34 @@ Three flows are modelled: the coach sends a message about a class to all trainee
 | FR13.3 Call timer | UC06 |
 | FR13.4 Onboarding form sync | Recruiting process |
 | FR13.5 Unique error codes | all forms |
+
+---
+
+## 10. Added after the course
+
+Everything in this section was added when the project was prepared for publishing. It was not part of the submitted coursework, and nothing here was built or measured.
+
+### 10.1 Lead handling, to-be
+
+Derived only from FR5 and FR6. Source: [`04-bpmn-lead-handling-to-be.bpmn`](../diagrams/bpmn/04-bpmn-lead-handling-to-be.bpmn).
+
+![BPMN: proposed lead handling](../diagrams/bpmn/04-bpmn-lead-handling-to-be.svg)
+
+### 10.2 How I would measure success
+
+| KPI | Definition | Problem |
+|---|---|---|
+| Lead conversion rate | Leads that buy a membership, divided by all new leads in the period | 2 |
+| Time to first contact | Median time from a lead's first message or form to the first call | 2 |
+| Stale lead share | Cards still on the leads board after a purchase, divided by all converted leads | 2 |
+| Self-service change share | Freeze, cancel and plan changes completed without the manager, divided by all changes | 1, 4 |
+| Registration completion rate | People who finish every registration step, divided by those who start | 5 |
+| Onboarding time | Days from the hiring decision to all forms completed | 6 |
+| Feedback response rate | Submitted ratings divided by rating prompts sent | 7 |
+| Retention past one semester | Members still active after one semester, divided by those who started it | 11 |
+
+### 10.3 Core entities with bookings
+
+The class diagram links customers to class sessions directly. Attendance needs its own record, so this ERD adds a `Booking` entity between them. Source: [`08-erd.puml`](../diagrams/uml/08-erd.puml).
+
+![ERD of the core entities](../diagrams/uml/08-erd.svg)

@@ -1,70 +1,67 @@
-# Studio Positive: Information System Analysis & Design
+# Studio Positive: Information Systems Analysis & Design
 
-**Before building a system, I wanted to understand how the studio really runs. This project maps the processes, the pain points and a proposed system for a busy university fitness studio.**
+**A busy university gym was losing time between its tools. I went to find out where, and designed a system to fix it.**
 
-*An Analysis and Design of Information Systems course project · Ben-Gurion University of the Negev · 2025*
+*Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · Team course project; most of the work is mine*
 
-![BPMN: handling a new lead](diagrams/bpmn/01-bpmn-lead-handling.svg)
+![Survey results by group](docs/figures/survey-results.svg)
 
 ---
 
-## The short version
+## Real studio, real people
 
-Studio Positive is a student-union fitness studio with hundreds of students, staff and outside customers. It runs on four or five separate tools (a member-management system, a task board, a WhatsApp automation tool, plus Excel and WhatsApp for everything in between). Most of the problems came from the gaps between those tools.
+Studio Positive is the student union's fitness studio, with hundreds of students, staff and outside customers. I worked from two interviews with the studio manager, one with the student union's HR manager, and surveys answered by 7 receptionists, 8 coaches and 15 customers.
 
-So I went through the whole thing: I mapped how it works today, talked to the people who run it, wrote down the root causes behind each problem, and designed a system that fixes them. The first submission got instructor feedback on both parts and on the appeal, and I reworked the models and text to address it. The changes are logged in the revision notes.
+## One example: leads copied by hand
 
-| | |
+A sign-up form lands in Monday.com. Someone reads it and types the lead again into Arbox, the membership app. After a purchase nobody updates the lead, so it stays on the board. Receptionists rated working with new leads 2.86 out of 5.
+
+![BPMN crop: a form response is read and retyped into Arbox before the front desk can pull it](docs/figures/lead-handoff-today.svg)
+
+The cause is that nothing connects the two tools. So the proposed flow creates the lead card automatically, detects the purchase, updates the status and removes the card. Compare the [full process today](diagrams/bpmn/01-bpmn-lead-handling.svg) with the [proposed one](diagrams/bpmn/04-bpmn-lead-handling-to-be.svg) (added after the course).
+
+## Eleven problems, cause and effect apart
+
+I split each problem into its root cause and what it does to the business. A few of them:
+
+| Root cause | Business effect |
 |---|---|
-| **Tools and notation** | BPMN 2.0 (process models) · UML use case, class, state and sequence diagrams · PlantUML · UI wireframes in HTML · Monday.com and Arbox (as the existing systems) |
-| **Skills** | Current-state analysis · root-cause analysis · requirements elicitation (interviews and surveys) · user stories and use cases · process modelling · system design · requirements traceability |
+| Freezing or changing a plan needs the manager (customers' lowest score, 3.27) | Churn and a worse customer experience |
+| Refunds are calculated by hand from the policy | Manager time, mistakes and disputes |
+| Registration has many steps that aren't shown clearly | Prospects give up, lost revenue |
+| Onboarding uses two forms with no shared fields | Duplicate work and slower hiring |
 
-## What I found
-
-- **Leads were copied by hand.** A sign-up form landed in one tool, was typed into another, and nothing updated the lead after a purchase, so leads sat on the board long after they had bought.
-- **Membership changes needed a manager.** Freezing, cancelling or upgrading a membership meant a manual refund calculation from a policy nobody could query.
-- **Purchasing was slow by design.** The four-party approval chain stopped whenever the person who ran it was out of the office.
-- **Hiring ran in two forms.** Recruiting and onboarding used two separate forms with no shared fields.
-
-Eleven business problems in total, each traced back to a root cause (not the symptom). The table separates the two on purpose, so a cumbersome sign-up is treated as a cause, and the business effect (churn, lost revenue, slower hiring) is what the solution has to fix.
-
-## What I designed
-
-1. **Leads and sales:** one intake point for forms, WhatsApp and the website, automatic reminders and automatic conversion to an active customer.
-2. **Memberships:** customers freeze, cancel or upgrade on their own, with refunds calculated from actual entries and the join date.
-3. **Customer area:** current membership, remaining entries and a registration flow that shows what is still missing.
-4. **Weekly shifts:** staff submit constraints, the assistant manager builds the schedule, and the system flags conflicts before publishing.
-5. **Class feedback:** a rating request after every class, reports with filters, and a flag on the lowest-rated classes.
-
-Each of these is written as a user story with numbered functional requirements, then broken into use cases, and traced back to the requirements.
+The [full table](docs/studio-positive-is-analysis-and-design.md#2-business-problems-and-proposed-solutions) has all eleven, and the [coverage table](docs/studio-positive-is-analysis-and-design.md#91-problem-to-requirement) is honest about which ones the design fully answers and which are only proposed.
 
 ## The process models
 
-Three as-is processes, modelled in BPMN 2.0 with lanes, forms as data objects and every database read or write as a data association:
+Three current processes in BPMN 2.0. They're wide, so open one and zoom in:
+[new leads](diagrams/bpmn/01-bpmn-lead-handling.svg) · [recruiting](diagrams/bpmn/02-bpmn-recruitment.svg) · [buying equipment](diagrams/bpmn/03-bpmn-equipment-purchase.svg)
 
-| Process | Diagram |
-|---|---|
-| Handling a new lead | [`01-bpmn-lead-handling.svg`](diagrams/bpmn/01-bpmn-lead-handling.svg) |
-| Recruiting a new employee | [`02-bpmn-recruitment.svg`](diagrams/bpmn/02-bpmn-recruitment.svg) |
-| Buying new equipment | [`03-bpmn-equipment-purchase.svg`](diagrams/bpmn/03-bpmn-equipment-purchase.svg) |
+## From requirements to design
 
-Every diagram has its editable `.bpmn` source next to it.
+42 functional and 5 non-functional requirements, each functional one [traced to a use case or process](docs/studio-positive-is-analysis-and-design.md#92-requirement-to-use-case). The diagram I'd open first is the life of a membership:
 
-## The system design
+![State diagram: a membership from purchase through freeze to cancel](diagrams/uml/06-state-diagram-membership.svg)
 
-- **Use case diagram** and descriptions for the main flows, including the alternative scenarios and error cases ([`04-use-case-diagram.svg`](diagrams/uml/04-use-case-diagram.svg))
-- **Class diagram** of the core entities ([`05-class-diagram.svg`](diagrams/uml/05-class-diagram.svg))
-- **State diagram** for the membership lifecycle ([`06-state-diagram-membership.svg`](diagrams/uml/06-state-diagram-membership.svg))
-- **Sequence diagram** for the class communication use case ([`07-sequence-diagram-communicate.svg`](diagrams/uml/07-sequence-diagram-communicate.svg))
-- **Low-fidelity UI wireframes** for the shift, report and CRUD screens, as a single browser page ([`wireframes/index.html`](wireframes/index.html))
+Also: [use cases](diagrams/uml/04-use-case-diagram.svg) · [class diagram](diagrams/uml/05-class-diagram.svg) · [sequence diagram](diagrams/uml/07-sequence-diagram-communicate.svg) · [ERD](diagrams/uml/08-erd.svg) (added after the course) · [KPI definitions](docs/studio-positive-is-analysis-and-design.md#102-how-i-would-measure-success) (added after the course)
+
+## The screens
+
+It's an analysis and design project, so there's no running app. All the [wireframes](wireframes/index.html) open in a browser after you download the repo.
+
+<p align="center">
+  <img src="docs/figures/wireframe-schedule.png" width="49%" alt="Wireframe: the shift planning screen, with an assignment that clashes with an employee constraint">
+  <img src="docs/figures/wireframe-report.png" width="49%" alt="Wireframe: the class feedback report, with attendance per session and ratings">
+</p>
+
+<p align="center"><sub>Two of the designed screens, filled with placeholder data.</sub></p>
 
 ## Repo map
 
 | Folder | What's inside |
 |---|---|
-| [`docs/`](docs/) | The full project document ([`studio-positive-is-analysis-and-design.md`](docs/studio-positive-is-analysis-and-design.md)) and a revision log showing how the feedback was addressed ([`revision-notes.md`](docs/revision-notes.md)) |
-| [`diagrams/bpmn/`](diagrams/bpmn/) | Three as-is BPMN 2.0 process models (SVG and editable source) |
-| [`diagrams/uml/`](diagrams/uml/) | Use case, class, state and sequence diagrams (SVG and PlantUML source) |
-| [`wireframes/`](wireframes/) | UI wireframes for the key use cases |
-
-The full write-up is in the [project document](docs/studio-positive-is-analysis-and-design.md).
+| [`docs/`](docs/) | The [full project document](docs/studio-positive-is-analysis-and-design.md) and figures |
+| [`diagrams/`](diagrams/) | BPMN and UML diagrams, each with its editable source |
+| [`wireframes/`](wireframes/) | The UI wireframes as one HTML page |
+| [`source/`](source/) | Cleaned copies of the original course reports (Hebrew) |
