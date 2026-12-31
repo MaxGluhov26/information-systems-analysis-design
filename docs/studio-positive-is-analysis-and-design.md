@@ -99,7 +99,7 @@ The table separates the **root cause** (what is broken in how the studio works) 
 
 ### 3.2 Surveys
 
-Three surveys were distributed: receptionists (7 answers), coaches (8) and customers (5).
+Three surveys were distributed: receptionists (7 answers), coaches (8) and customers (15).
 
 ![Survey results: average rating by group](figures/survey-results.svg)
 
