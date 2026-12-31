@@ -1,69 +1,65 @@
 # Studio Positive: Information Systems Analysis & Design
 
-**A busy university gym was running on five different tools and a lot of copy-pasting. We figured out where it hurts and designed a system to fix it.**
+**A busy university gym was losing time between its tools. I went to find out where, and designed a system to fix it.**
 
-*A team course project in Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025*
+*A team course project in Analysis and Design of Information Systems · Ben-Gurion University of the Negev · 2025 · I did almost all of it*
 
 <p align="center">
   <img src="docs/figures/wireframe-schedule.png" width="49%" alt="Wireframe: the shift planning screen, with an assignment that clashes with an employee constraint">
   <img src="docs/figures/wireframe-report.png" width="49%" alt="Wireframe: the class feedback report, with attendance per session and ratings">
 </p>
 
-<p align="center"><sub>Two of the screens we designed, filled with placeholder data.</sub></p>
+<p align="center"><sub>Two of the designed screens, filled with placeholder data.</sub></p>
 
 ---
 
-## The short version
+## Real studio, real people
 
-Studio Positive is the student union's fitness studio, with hundreds of students, staff and outside customers. Membership lives in one app (Arbox), tasks and forms in another (Monday.com), automatic WhatsApp messages in a third, and Excel and WhatsApp chats fill the gaps. Those gaps are where things go wrong.
-
-We interviewed the studio manager and the student union's HR manager, surveyed receptionists, coaches and customers, mapped how work gets done today, and then designed the system we think the studio needs. It's an analysis and design project, so there's no running app here. You'll find the thinking, the models and the screens.
-
-| | |
-|---|---|
-| **Skills** | Stakeholder interviews and surveys · root-cause analysis · process modelling · requirements writing · use cases · UML design · wireframing |
-| **Tools and notation** | BPMN 2.0 · UML (use case, class, state, sequence) · PlantUML · HTML wireframes |
-| **What came out** | 11 business problems with root causes · 3 current-state process models · 42 functional and 5 non-functional requirements, traced to use cases |
-
-## What we found
+Studio Positive is the student union's fitness studio, with hundreds of students, staff and outside customers. I worked from two interviews with the studio manager, one with the student union's HR manager, and surveys answered by 7 receptionists, 8 coaches and 15 customers.
 
 ![Survey results by group](docs/figures/survey-results.svg)
 
-- **New leads were a weak spot.** Sign-up forms were copied by hand from one tool to another, and a lead could stay on the board after buying. Receptionists rated the lead process 2.86 out of 5.
-- **Freezing a membership frustrated customers.** It was their lowest score (3.27 out of 5), and refunds were worked out by hand by the manager.
-- **Buying equipment stalls easily.** The approval chain has four parties, and it stops when the person running it is away.
-- **Hiring took two separate forms** with no shared fields.
+## One example: leads copied by hand
 
-The [full problem table](docs/studio-positive-is-analysis-and-design.md#2-business-problems-and-proposed-solutions) keeps the root cause and the business effect in separate columns, so we fix the cause and measure the effect.
+A sign-up form lands in Monday.com. Someone reads it and types the lead again into Arbox, the membership app. After a purchase nobody updates the lead, so it stays on the board. Receptionists rated working with new leads 2.86 out of 5.
 
-## What we'd build
+![BPMN crop: a form response is read and retyped into Arbox before the front desk can pull it](docs/figures/lead-handoff-today.svg)
 
-1. **One front door for leads**, with automatic follow-ups and automatic conversion once someone buys.
-2. **Self-service memberships.** Freeze, cancel or change plan yourself, and see the refund before you confirm.
-3. **Shift planning** that flags clashes and understaffing before the schedule goes out.
-4. **A 1 to 5 rating after every class**, with reports the manager can filter.
+The cause is that nothing connects the two tools. So the proposed flow creates the lead card automatically, detects the purchase, updates the status and removes the card. Compare the [full process today](diagrams/bpmn/01-bpmn-lead-handling.svg) with the [proposed one](diagrams/bpmn/04-bpmn-lead-handling-to-be.svg) (added after the course).
 
-## One process, up close
+## Eleven problems, cause and effect apart
 
-This is the path of a new lead today. It's wide, so click it to zoom.
+I split each problem into its root cause and what it does to the business. A few of them:
 
-[![BPMN: handling a new lead](diagrams/bpmn/01-bpmn-lead-handling.svg)](diagrams/bpmn/01-bpmn-lead-handling.svg)
+| Root cause | Business effect |
+|---|---|
+| Freezing or changing a plan needs the manager (customers' lowest score, 3.27) | Churn and a worse customer experience |
+| Refunds are calculated by hand from the policy | Manager time, mistakes and disputes |
+| Registration has many steps that aren't shown clearly | Prospects give up, lost revenue |
+| Onboarding uses two forms with no shared fields | Duplicate work and slower hiring |
 
-The other two cover [recruiting an employee](diagrams/bpmn/02-bpmn-recruitment.svg) and [buying equipment](diagrams/bpmn/03-bpmn-equipment-purchase.svg). Each has its editable `.bpmn` file next to it.
+The [full table](docs/studio-positive-is-analysis-and-design.md#2-business-problems-and-proposed-solutions) has all eleven, and the [coverage table](docs/studio-positive-is-analysis-and-design.md#91-problem-to-requirement) is honest about which ones the design fully answers and which are only proposed.
 
-## The design
+## The process models
 
-- [Use case diagram](diagrams/uml/04-use-case-diagram.svg): who does what in the new system
-- [Class diagram](diagrams/uml/05-class-diagram.svg): the core entities and how they relate
-- [State diagram](diagrams/uml/06-state-diagram-membership.svg): the life of a membership, from purchase to freeze to cancel
-- [Sequence diagram](diagrams/uml/07-sequence-diagram-communicate.svg): coaches and trainees messaging about a class
-- [Wireframes](wireframes/index.html): download the repo and open the file in a browser
+Three current processes in BPMN 2.0. They're wide, so open one and zoom in:
+[new leads](diagrams/bpmn/01-bpmn-lead-handling.svg) · [recruiting](diagrams/bpmn/02-bpmn-recruitment.svg) · [buying equipment](diagrams/bpmn/03-bpmn-equipment-purchase.svg)
+
+## From requirements to design
+
+42 functional and 5 non-functional requirements, each functional one [traced to a use case or process](docs/studio-positive-is-analysis-and-design.md#92-requirement-to-use-case). The diagram I'd open first is the life of a membership:
+
+![State diagram: a membership from purchase through freeze to cancel](diagrams/uml/06-state-diagram-membership.svg)
+
+Also: [use cases](diagrams/uml/04-use-case-diagram.svg) · [class diagram](diagrams/uml/05-class-diagram.svg) · [sequence diagram](diagrams/uml/07-sequence-diagram-communicate.svg) · [ERD](diagrams/uml/08-erd.svg) (added after the course) · [KPI definitions](docs/studio-positive-is-analysis-and-design.md#102-how-i-would-measure-success) (added after the course)
+
+It's an analysis and design project, so there's no running app. The [wireframes](wireframes/index.html) open in a browser after you download the repo.
 
 ## Repo map
 
 | Folder | What's inside |
 |---|---|
-| [`docs/`](docs/) | The [full project document](docs/studio-positive-is-analysis-and-design.md), figures, and [revision notes](docs/revision-notes.md) on what changed after instructor feedback |
-| [`diagrams/bpmn/`](diagrams/bpmn/) | Current-state process models (SVG and BPMN source) |
-| [`diagrams/uml/`](diagrams/uml/) | UML diagrams (SVG and PlantUML source) |
+| [`docs/`](docs/) | The [full project document](docs/studio-positive-is-analysis-and-design.md) and figures |
+| [`diagrams/`](diagrams/) | BPMN and UML diagrams, each with its editable source |
 | [`wireframes/`](wireframes/) | The UI wireframes as one HTML page |
+| [`source/`](source/) | Cleaned copies of the original course reports (Hebrew) |
