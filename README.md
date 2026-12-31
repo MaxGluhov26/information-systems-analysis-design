@@ -48,7 +48,7 @@ Also: [use cases](diagrams/uml/04-use-case-diagram.svg) · [class diagram](diagr
 
 ## The screens
 
-It's an analysis and design project, so there's no running app. Here are two of the designed screens. All the [wireframes](wireframes/index.html) open in a browser after you download the repo.
+It's an analysis and design project, so there's no running app. All the [wireframes](wireframes/index.html) open in a browser after you download the repo.
 
 <p align="center">
   <img src="docs/figures/wireframe-schedule.png" width="49%" alt="Wireframe: the shift planning screen, with an assignment that clashes with an employee constraint">
